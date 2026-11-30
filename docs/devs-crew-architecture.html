@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>devs-crew architecture</title>
+<style>
+@page{size:1440px 1290px;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#05070f;color:#e6e9f2;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif}
+.pg{width:1440px;height:1290px;page-break-after:always;overflow:hidden;position:relative}
+.pg:last-child{page-break-after:auto}
+.hd{padding:34px 60px 8px}
+h1{margin:0 0 6px;font-size:34px}h2{margin:0 0 8px;font-size:28px}
+.sub{color:#9aa4bd;font-size:16px;line-height:1.5;max-width:1200px;margin:0}
+ul{margin:10px 0 0;padding-left:20px;color:#c3cadc;font-size:15px;line-height:1.6}
+img{display:block;width:1440px;height:960px;position:absolute;left:0;bottom:0}
+.cover{display:flex;flex-direction:column;justify-content:center;padding:0 120px}
+.cover h1{font-size:56px}.cover p{font-size:20px;color:#9aa4bd;line-height:1.6;max-width:1000px}
+.tag{display:inline-block;margin:6px 8px 0 0;padding:6px 14px;border:1px solid #2b3550;border-radius:20px;font-size:15px;color:#c3cadc}
+</style></head><body>
+<div class="pg cover"><h1>devs-crew</h1>
+<p>Architecture overview of the devs-crew Claude Code plugin: Opus 5.5 specs, plans and orchestrates; parallel Sonnet 5.5 subagents build with TDD and SOLID and review; Haiku 5.5 subagents handle search, file management and versioning.</p>
+<div><span class="tag">C1 System context</span><span class="tag">C2 Containers</span><span class="tag">C3 Orchestration flow</span><span class="tag">Parallel agents</span></div>
+<p style="margin-top:40px;font-size:15px">Version 0.1.0 · Diagrams generated with Archify</p></div>
+
+<div class="pg"><div class="hd"><h2>C1 · System context</h2>
+<p class="sub">devs-crew is one plugin inside the developer's Claude Code session. It calls the Anthropic API for inference, pulls its skills from the upstream plugin repos, and works on the project's git repo. The developer remains the only one who approves plans and commits.</p>
+<ul><li>Developers install the plugin from the Bitbucket marketplace (one-time).</li><li>The crew never commits, pushes or merges.</li></ul></div><img src="img/c1-context.png"></div>
+
+<div class="pg"><div class="hd"><h2>C2 · Containers</h2>
+<p class="sub">A SessionStart hook injects the workflow rules into the Opus lead session. The lead writes the spec and plan file, then delegates: <b>coder</b> and <b>reviewer</b> run on Sonnet, <b>scout</b> and <b>keeper</b> run on Haiku. Every worker reads the plan file path and its step number, and works on the git working tree.</p>
+<ul><li>Skills by role: grilling and brainstorming (Opus), tdd and code-review (Sonnet), pr (Haiku keeper).</li><li>Workers that need anything outside the plan stop and return DEVIATION.</li></ul></div><img src="img/c2-containers.png"></div>
+
+<div class="pg"><div class="hd"><h2>C3 · Orchestration flow, spec to PR</h2>
+<p class="sub">Opus grills the developer for a spec (brainstorming first for complex tasks), writes numbered steps grouped for parallel execution, and the developer approves. Haiku prepares the branch, Sonnet coders build group by group, the reviewer checks the diff against the spec and SOLID, and Haiku stages files and drafts the PR for the developer to commit.</p>
+<ul><li>Off-plan work returns to the developer as DEVIATION and loops back to planning with Opus.</li><li>In-plan review findings go back to a coder.</li></ul></div><img src="img/c3-flow.png"></div>
+
+<div class="pg"><div class="hd"><h2>How the parallel agents work</h2>
+<p class="sub">For each parallel group the lead sends all coder calls in a single message, so they run at the same time. Each coder gets the plan path and one step. The lead waits for every coder in the group before starting the next group, then runs the review and the PR preparation.</p>
+<ul><li>Steps in one group touch different files; overlapping files run with isolation: worktree.</li><li>Haiku keeper bookends the build: branch before, staging and PR draft after.</li></ul></div><img src="img/c4-parallel.png"></div>
+</body></html>

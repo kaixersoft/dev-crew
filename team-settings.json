@@ -1,0 +1,11 @@
+{
+  "model": "opus",
+  "extraKnownMarketplaces": {
+    "devs-crew": { "source": { "source": "git", "url": "REPLACE_WITH_BITBUCKET_GIT_URL" } }
+  },
+  "enabledPlugins": {
+    "devs-crew@devs-crew": true,
+    "superpowers@devs-crew": true,
+    "mattpocock-skills@devs-crew": true
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "devs-crew",
+  "owner": { "name": "Solution Architecture" },
+  "plugins": [
+    {
+      "name": "devs-crew",
+      "description": "Opus plans and orchestrates, parallel Sonnet subagents do TDD, Haiku subagents handle search, files and versioning.",
+      "version": "0.1.0",
+      "source": "./"
+    },
+    {
+      "name": "superpowers",
+      "description": "Superpowers skills (brainstorming, debugging, subagent workflows). devs-crew uses superpowers:brainstorming.",
+      "source": { "source": "url", "url": "https://github.com/obra/superpowers.git" }
+    },
+    {
+      "name": "mattpocock-skills",
+      "description": "Matt Pocock's skills. devs-crew uses grilling, tdd, code-review and pr.",
+      "source": { "source": "url", "url": "https://github.com/mattpocock/skills.git" }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "devs-crew",
+  "version": "0.1.0",
+  "description": "Team workflow: Opus specs, plans and orchestrates; parallel Sonnet subagents do SOLID TDD and review; Haiku subagents do search, file management and versioning.",
+  "keywords": ["workflow", "subagents", "tdd", "solid", "orchestration"]
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": { "title": "C2 Containers: devs-crew orchestration", "output": "docs/diagrams/c2-containers.html", "quality_profile": "showcase" },
+  "components": [
+    { "id": "hook", "type": "security", "label": "SessionStart hook", "sublabel": "injects rules.md", "pos": [300, 40], "size": [150, 60] },
+    { "id": "dev", "type": "external", "label": "Developer", "sublabel": "approves plan", "pos": [40, 250], "size": [130, 60] },
+    { "id": "lead", "type": "backend", "label": "Opus lead", "sublabel": "spec, plan, orchestrate", "pos": [300, 240], "size": [150, 80], "tag": "grilling, brainstorming" },
+    { "id": "plan", "type": "database", "label": "Plan file", "sublabel": "spec + steps + groups", "pos": [300, 440], "size": [150, 60] },
+    { "id": "coder", "type": "backend", "label": "coder x N", "sublabel": "Sonnet, TDD + SOLID", "pos": [620, 70], "size": [150, 60], "tag": "skill: tdd" },
+    { "id": "reviewer", "type": "backend", "label": "reviewer", "sublabel": "Sonnet, spec + SOLID", "pos": [620, 190], "size": [150, 60], "tag": "skill: code-review" },
+    { "id": "scout", "type": "backend", "label": "scout", "sublabel": "Haiku, read-only search", "pos": [620, 360], "size": [150, 60] },
+    { "id": "keeper", "type": "backend", "label": "keeper", "sublabel": "Haiku, files + versioning", "pos": [620, 480], "size": [150, 60], "tag": "skill: pr" },
+    { "id": "repo", "type": "database", "label": "Git working tree", "sublabel": "feature branch", "pos": [940, 235], "size": [140, 100] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Sonnet 5.5 workers", "wraps": ["coder", "reviewer"] },
+    { "kind": "region", "label": "Haiku 5.5 workers", "wraps": ["scout", "keeper"] }
+  ],
+  "connections": [
+    { "id": "hook-lead", "from": "hook", "to": "lead", "label": "rules", "variant": "security" },
+    { "id": "dev-lead", "from": "dev", "to": "lead", "label": "prompt / approve", "variant": "emphasis" },
+    { "id": "lead-plan", "from": "lead", "to": "plan", "label": "write spec + steps" },
+    { "id": "lead-coder", "from": "lead", "to": "coder", "label": "spawn parallel", "variant": "emphasis" },
+    { "id": "lead-reviewer", "from": "lead", "to": "reviewer", "label": "review diff" },
+    { "id": "lead-scout", "from": "lead", "to": "scout", "label": "search", "variant": "dashed" },
+    { "id": "lead-keeper", "from": "lead", "to": "keeper", "label": "branch, stage, PR", "variant": "dashed" },
+    { "id": "coder-repo", "from": "coder", "to": "repo", "label": "tests + code" },
+    { "id": "reviewer-repo", "from": "reviewer", "to": "repo", "label": "git diff" },
+    { "id": "scout-repo", "from": "scout", "to": "repo", "label": "read", "variant": "dashed" },
+    { "id": "keeper-repo", "from": "keeper", "to": "repo", "label": "stage", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "violet", "title": "Plan is the contract", "items": ["Every worker gets the plan path and its step number", "Anything outside the plan returns DEVIATION and goes back to the developer"] },
+    { "dot": "amber", "title": "Skills by role", "items": ["Opus: grilling, brainstorming (complex tasks)", "Sonnet: tdd, code-review", "Haiku keeper: pr"] },
+    { "dot": "rose", "title": "Never automated", "items": ["git commit, push and merge stay with the developer"] }
+  ]
+}

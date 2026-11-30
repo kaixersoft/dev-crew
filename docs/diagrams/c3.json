@@ -1,0 +1,229 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "C3 Orchestration Flow: spec to PR",
+    "output": "docs/diagrams/c3-flow.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "user",
+      "label": "Developer"
+    },
+    {
+      "id": "lead",
+      "label": "Opus lead"
+    },
+    {
+      "id": "haiku",
+      "label": "Haiku workers"
+    },
+    {
+      "id": "sonnet",
+      "label": "Sonnet workers"
+    }
+  ],
+  "mainPath": [
+    "req",
+    "grill",
+    "brain",
+    "plan",
+    "approve",
+    "prep",
+    "coders",
+    "review",
+    "pr",
+    "commit"
+  ],
+  "nodes": [
+    {
+      "id": "req",
+      "lane": "user",
+      "col": 0,
+      "type": "external",
+      "label": "Feature request",
+      "sublabel": "plan mode"
+    },
+    {
+      "id": "grill",
+      "lane": "lead",
+      "col": 0,
+      "type": "backend",
+      "label": "Grill spec",
+      "sublabel": "grilling skill"
+    },
+    {
+      "id": "brain",
+      "lane": "lead",
+      "col": 1,
+      "type": "backend",
+      "label": "Brainstorm",
+      "sublabel": "if task is complex"
+    },
+    {
+      "id": "plan",
+      "lane": "lead",
+      "col": 2,
+      "type": "backend",
+      "label": "Write plan",
+      "sublabel": "steps + parallel groups"
+    },
+    {
+      "id": "approve",
+      "lane": "lead",
+      "col": 3,
+      "type": "security",
+      "label": "Approve plan",
+      "sublabel": "developer gate"
+    },
+    {
+      "id": "prep",
+      "lane": "haiku",
+      "col": 3,
+      "type": "messagebus",
+      "label": "keeper: prepare",
+      "sublabel": "branch + scaffold"
+    },
+    {
+      "id": "coders",
+      "lane": "sonnet",
+      "col": 4,
+      "type": "backend",
+      "label": "coder x N",
+      "sublabel": "parallel TDD per group"
+    },
+    {
+      "id": "dev",
+      "lane": "user",
+      "col": 4,
+      "type": "security",
+      "label": "DEVIATION",
+      "sublabel": "back to developer"
+    },
+    {
+      "id": "review",
+      "lane": "sonnet",
+      "col": 5,
+      "type": "backend",
+      "label": "reviewer",
+      "sublabel": "spec + SOLID"
+    },
+    {
+      "id": "pr",
+      "lane": "haiku",
+      "col": 5,
+      "type": "messagebus",
+      "label": "keeper: PR prep",
+      "sublabel": "stage, bump, draft"
+    },
+    {
+      "id": "commit",
+      "lane": "user",
+      "col": 5,
+      "type": "external",
+      "label": "Commit + push",
+      "sublabel": "developer only"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "req",
+      "to": "grill",
+      "variant": "default"
+    },
+    {
+      "id": "e3",
+      "from": "plan",
+      "to": "approve",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e4",
+      "from": "approve",
+      "to": "prep",
+      "label": "approved",
+      "variant": "security"
+    },
+    {
+      "id": "e5",
+      "from": "prep",
+      "to": "coders",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e6",
+      "from": "coders",
+      "to": "review",
+      "label": "all groups done",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e6b",
+      "from": "review",
+      "to": "coders",
+      "label": "in-plan findings",
+      "variant": "dashed",
+      "role": "return"
+    },
+    {
+      "id": "e7",
+      "from": "review",
+      "to": "pr",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e8",
+      "from": "pr",
+      "to": "commit",
+      "variant": "default"
+    },
+    {
+      "id": "e9",
+      "from": "coders",
+      "to": "dev",
+      "label": "off-plan",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "e10",
+      "from": "dev",
+      "to": "plan",
+      "label": "re-plan",
+      "variant": "dashed",
+      "role": "return"
+    },
+    {
+      "id": "e2",
+      "from": "grill",
+      "to": "brain",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e2c",
+      "from": "brain",
+      "to": "plan",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Parallel groups",
+      "items": [
+        "Steps in one group touch different files",
+        "Groups run in order; coders in a group run together"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Stop conditions",
+      "items": [
+        "Missing plan, step or scope returns DEVIATION",
+        "Opus takes it to the developer and re-plans"
+      ]
+    }
+  ]
+}

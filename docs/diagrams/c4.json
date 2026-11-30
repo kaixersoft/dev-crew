@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Parallel Agents: one build group",
+    "output": "docs/diagrams/c4-parallel.html",
+    "quality_profile": "showcase"
+  },
+  "participants": [
+    {
+      "id": "lead",
+      "type": "backend",
+      "label": "Opus lead",
+      "sublabel": "orchestrator"
+    },
+    {
+      "id": "keeper",
+      "type": "messagebus",
+      "label": "keeper",
+      "sublabel": "Haiku"
+    },
+    {
+      "id": "c1",
+      "type": "backend",
+      "label": "coder A",
+      "sublabel": "Sonnet, step 1"
+    },
+    {
+      "id": "c2",
+      "type": "backend",
+      "label": "coder B",
+      "sublabel": "Sonnet, step 2"
+    },
+    {
+      "id": "rev",
+      "type": "security",
+      "label": "reviewer",
+      "sublabel": "Sonnet"
+    }
+  ],
+  "segments": [
+    {
+      "from": 150,
+      "to": 215,
+      "label": "Prepare"
+    },
+    {
+      "from": 245,
+      "to": 385,
+      "label": "Parallel group"
+    },
+    {
+      "from": 410,
+      "to": 485,
+      "label": "Review"
+    },
+    {
+      "from": 510,
+      "to": 585,
+      "label": "PR prep"
+    }
+  ],
+  "messages": [
+    {
+      "id": "m1",
+      "from": "lead",
+      "to": "keeper",
+      "y": 170,
+      "label": "create branch",
+      "variant": "default"
+    },
+    {
+      "id": "m2",
+      "from": "keeper",
+      "to": "lead",
+      "y": 200,
+      "label": "ready",
+      "variant": "return"
+    },
+    {
+      "id": "m3",
+      "from": "lead",
+      "to": "c1",
+      "y": 270,
+      "label": "plan path + step 1",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m4",
+      "from": "lead",
+      "to": "c2",
+      "y": 300,
+      "label": "plan path + step 2",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m5",
+      "from": "c1",
+      "to": "lead",
+      "y": 343,
+      "label": "tests green",
+      "variant": "return"
+    },
+    {
+      "id": "m6",
+      "from": "c2",
+      "to": "lead",
+      "y": 373,
+      "label": "tests green",
+      "variant": "return"
+    },
+    {
+      "id": "m7",
+      "from": "lead",
+      "to": "rev",
+      "y": 440,
+      "label": "diff vs spec",
+      "variant": "default"
+    },
+    {
+      "id": "m8",
+      "from": "rev",
+      "to": "lead",
+      "y": 470,
+      "label": "findings",
+      "variant": "return"
+    },
+    {
+      "id": "m9",
+      "from": "lead",
+      "to": "keeper",
+      "y": 540,
+      "label": "stage + draft PR",
+      "variant": "dashed"
+    },
+    {
+      "id": "m10",
+      "from": "keeper",
+      "to": "lead",
+      "y": 570,
+      "label": "message + PR body",
+      "variant": "return"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "keeper",
+      "from": 165,
+      "to": 205,
+      "type": "messagebus"
+    },
+    {
+      "participant": "c1",
+      "from": 265,
+      "to": 347,
+      "type": "backend"
+    },
+    {
+      "participant": "c2",
+      "from": 295,
+      "to": 377,
+      "type": "backend"
+    },
+    {
+      "participant": "rev",
+      "from": 435,
+      "to": 475,
+      "type": "security"
+    },
+    {
+      "participant": "keeper",
+      "from": 535,
+      "to": 575,
+      "type": "messagebus"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "True parallelism",
+      "items": [
+        "Both coder calls go out in one message and run at the same time",
+        "The next group starts only after every coder returns"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Isolation",
+      "items": [
+        "Overlapping files use isolation: worktree",
+        "Each coder only touches files its step names"
+      ]
+    }
+  ]
+}

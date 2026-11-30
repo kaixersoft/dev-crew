@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "C1 System Context: devs-crew",
+    "output": "docs/diagrams/c1-context.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    {
+      "id": "upstream",
+      "type": "cloud",
+      "label": "Plugin Repos",
+      "sublabel": "superpowers, mattpocock",
+      "pos": [
+        300,
+        40
+      ],
+      "size": [
+        150,
+        60
+      ]
+    },
+    {
+      "id": "dev",
+      "type": "external",
+      "label": "Developer",
+      "sublabel": "team member",
+      "pos": [
+        40,
+        180
+      ],
+      "size": [
+        130,
+        60
+      ]
+    },
+    {
+      "id": "crew",
+      "type": "backend",
+      "label": "Claude Code + devs-crew",
+      "sublabel": "Opus lead, Sonnet+Haiku workers",
+      "pos": [
+        300,
+        170
+      ],
+      "size": [
+        170,
+        80
+      ],
+      "tag": "plugin"
+    },
+    {
+      "id": "api",
+      "type": "cloud",
+      "label": "Anthropic API",
+      "sublabel": "Opus / Sonnet / Haiku",
+      "pos": [
+        620,
+        180
+      ],
+      "size": [
+        150,
+        60
+      ]
+    },
+    {
+      "id": "repo",
+      "type": "database",
+      "label": "Project Git Repo",
+      "sublabel": "branch, staged files",
+      "pos": [
+        300,
+        330
+      ],
+      "size": [
+        150,
+        60
+      ]
+    },
+    {
+      "id": "bb",
+      "type": "cloud",
+      "label": "Bitbucket",
+      "sublabel": "PR + devs-crew repo",
+      "pos": [
+        620,
+        330
+      ],
+      "size": [
+        150,
+        60
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "dev-crew",
+      "from": "dev",
+      "to": "crew",
+      "label": "prompt / approve",
+      "variant": "emphasis"
+    },
+    {
+      "id": "crew-api",
+      "from": "crew",
+      "to": "api",
+      "label": "inference",
+      "variant": "emphasis"
+    },
+    {
+      "id": "upstream-crew",
+      "from": "upstream",
+      "to": "crew",
+      "label": "install skills",
+      "variant": "dashed"
+    },
+    {
+      "id": "crew-repo",
+      "from": "crew",
+      "to": "repo",
+      "label": "edit + stage"
+    },
+    {
+      "id": "repo-bb",
+      "from": "repo",
+      "to": "bb",
+      "label": "dev pushes",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Level 1: devs-crew as one box among people and external systems",
+        "Developers install it from Bitbucket via /plugin marketplace add"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Human gates",
+      "items": [
+        "Developer approves the plan before any build",
+        "Developer commits, pushes and merges; the crew never does"
+      ]
+    }
+  ]
+}
